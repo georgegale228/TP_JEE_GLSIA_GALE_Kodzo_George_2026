@@ -1,0 +1,415 @@
+<!-- Background effects -->
+<div class="fixed inset-0 overflow-hidden pointer-events-none">
+  <div class="absolute -top-1/2 -left-1/2 w-full h-full bg-gradient-to-br from-red-500/5 via-transparent to-rose-500/5 blur-3xl"></div>
+  <div class="absolute top-1/2 right-0 w-96 h-96 bg-gradient-to-br from-orange-500/5 via-transparent to-amber-500/5 rounded-full blur-3xl"></div>
+</div>
+
+<div class="min-h-screen bg-gradient-to-br from-gray-900 via-slate-900 to-gray-950 p-4 md:p-8 relative">
+
+  <!-- Navigation -->
+  <div class="max-w-4xl mx-auto mb-8">
+    <a [routerLink]="['/operations', numcompte()]"
+       class="inline-flex items-center text-gray-400 hover:text-white transition-colors group">
+      <span class="material-icons mr-2 transform group-hover:-translate-x-1 transition-transform">arrow_back</span>
+      Retour aux opérations
+    </a>
+  </div>
+
+  <!-- Main Content -->
+  <div class="max-w-4xl mx-auto">
+
+    <!-- Header -->
+    <div class="mb-10">
+      <div class="flex items-center mb-6">
+        <div class="w-16 h-16 bg-gradient-to-br from-red-500 to-rose-600 rounded-2xl shadow-xl shadow-red-500/30 flex items-center justify-center mr-4 ring-2 ring-red-500/20">
+          <span class="material-icons text-white text-3xl">remove_circle</span>
+        </div>
+        <div>
+          <h1 class="text-3xl font-bold text-white mb-2">Effectuer un retrait</h1>
+          <p class="text-gray-400">
+            Retirer des fonds de votre compte •
+            <span class="text-red-300 font-mono ml-1">{{ numcompte() }}</span>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Messages -->
+    @if (message()) {
+      <div class="mb-6 animate-fade-in">
+        <div class="bg-gradient-to-r from-emerald-500/10 to-emerald-600/5 border border-emerald-500/30 rounded-xl p-5">
+          <div class="flex items-center">
+            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-emerald-500/20 to-emerald-600/20 flex items-center justify-center mr-4">
+              <span class="material-icons text-emerald-400">check_circle</span>
+            </div>
+            <div class="flex-1">
+              <div class="text-white font-semibold mb-1">Retrait réussi !</div>
+              <div class="text-emerald-300 text-sm">{{ message() }}</div>
+            </div>
+            <button (click)="message.set('')" class="text-gray-400 hover:text-white transition-colors">
+              <span class="material-icons">close</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    }
+
+    @if (error()) {
+      <div class="mb-6 animate-fade-in">
+        <div class="bg-gradient-to-r from-red-500/10 to-red-600/5 border border-red-500/30 rounded-xl p-5">
+          <div class="flex items-center">
+            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-red-500/20 to-red-600/20 flex items-center justify-center mr-4">
+              <span class="material-icons text-red-400">error</span>
+            </div>
+            <div class="flex-1">
+              <div class="text-white font-semibold mb-1">Erreur de retrait</div>
+              <div class="text-red-300 text-sm">{{ error() }}</div>
+            </div>
+            <button (click)="error.set('')" class="text-gray-400 hover:text-white transition-colors">
+              <span class="material-icons">close</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    }
+
+    <!-- Solde Info Card -->
+    <div class="mb-6">
+      <div class="bg-gradient-to-br from-gray-800/60 to-gray-900/60 backdrop-blur-sm rounded-xl border border-gray-700/30 p-5">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center">
+            <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-red-500/20 to-red-600/10 flex items-center justify-center mr-3">
+              <span class="material-icons text-red-400">account_balance</span>
+            </div>
+            <div>
+              <div class="text-sm text-gray-400">Compte source</div>
+              <div class="text-white text-lg font-mono font-bold">{{ numcompte() }}</div>
+            </div>
+          </div>
+          <div class="text-right">
+            <div class="text-sm text-gray-400">Solde disponible</div>
+            <div class="text-xl font-bold text-emerald-400">
+              {{ soldeDisponible() | number:'1.2-2' }} FCFA
+            </div>
+            <div class="text-xs text-gray-500 mt-1">
+              Dernière mise à jour : {{ lastUpdate() | date:'HH:mm' }}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Form Card -->
+    <div class="relative mb-12">
+      <div class="absolute -inset-0.5 bg-gradient-to-br from-red-500/10 via-rose-500/5 to-orange-500/10 rounded-3xl blur opacity-20"></div>
+      <div class="relative bg-gradient-to-br from-gray-800/90 via-gray-900/90 to-gray-950/90 backdrop-blur-xl rounded-3xl shadow-2xl shadow-black/40 border border-gray-700/50 overflow-hidden">
+
+        <div class="p-8">
+          <form (ngSubmit)="effectuerRetrait($event)" [formGroup]="formGroup" class="space-y-8">
+
+            <!-- Type de Retrait -->
+            <div>
+              <label class="block text-sm font-medium text-gray-300 mb-3 flex items-center">
+                <span class="material-icons text-red-400 text-base mr-2">location_on</span>
+                Type de retrait
+              </label>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                <div class="relative group">
+                  <input type="radio" id="dab" name="typeRetrait" value="dab" class="hidden peer" formControlName="typeRetrait" checked>
+                  <label for="dab"
+                         class="flex flex-col items-center p-4 bg-gray-900/50 border border-gray-700 rounded-xl hover:border-red-500/50 hover:bg-red-500/5 transition-all cursor-pointer peer-checked:border-red-500 peer-checked:bg-red-500/10">
+                    <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-red-500/20 to-red-600/10 flex items-center justify-center mb-2">
+                      <span class="material-icons text-red-400">atm</span>
+                    </div>
+                    <span class="text-white text-sm font-medium">Distributeur</span>
+                    <span class="text-gray-500 text-xs mt-1">DAB 24/7</span>
+                  </label>
+                </div>
+                <div class="relative group">
+                  <input type="radio" id="agence" name="typeRetrait" value="agence" class="hidden peer" formControlName="typeRetrait">
+                  <label for="agence"
+                         class="flex flex-col items-center p-4 bg-gray-900/50 border border-gray-700 rounded-xl hover:border-orange-500/50 hover:bg-orange-500/5 transition-all cursor-pointer peer-checked:border-orange-500 peer-checked:bg-orange-500/10">
+                    <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-orange-500/20 to-orange-600/10 flex items-center justify-center mb-2">
+                      <span class="material-icons text-orange-400">account_balance</span>
+                    </div>
+                    <span class="text-white text-sm font-medium">Agence</span>
+                    <span class="text-gray-500 text-xs mt-1">Guichet physique</span>
+                  </label>
+                </div>
+                <div class="relative group">
+                  <input type="radio" id="mobile" name="typeRetrait" value="mobile" class="hidden peer" formControlName="typeRetrait">
+                  <label for="mobile"
+                         class="flex flex-col items-center p-4 bg-gray-900/50 border border-gray-700 rounded-xl hover:border-amber-500/50 hover:bg-amber-500/5 transition-all cursor-pointer peer-checked:border-amber-500 peer-checked:bg-amber-500/10">
+                    <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-amber-500/20 to-amber-600/10 flex items-center justify-center mb-2">
+                      <span class="material-icons text-amber-400">smartphone</span>
+                    </div>
+                    <span class="text-white text-sm font-medium">Mobile</span>
+                    <span class="text-gray-500 text-xs mt-1">Application</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Montant -->
+            <div>
+              <label for="montant" class="block text-sm font-medium text-gray-300 mb-3 flex items-center">
+                <span class="material-icons text-amber-400 text-base mr-2">euro</span>
+                Montant du retrait
+                <span class="text-xs text-gray-500 ml-2">(Minimum: 100 FCFA)</span>
+              </label>
+              <div class="relative">
+                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                  <span class="text-gray-400 text-lg">FCFA</span>
+                </div>
+                <input
+                  id="montant"
+                  formControlName="montant"
+                  type="number"
+                  name="montant"
+                  min="100"
+                  step="0.01"
+                  placeholder="0.00"
+                  class="w-full bg-gray-900/50 border border-gray-700 rounded-xl py-4 pl-10 pr-4 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-amber-500/50 focus:border-amber-500/50 transition-all text-lg font-semibold"
+                  [class.border-red-500]="formGroup.get('montant')?.invalid && formGroup.get('montant')?.touched"
+                  [class.border-emerald-500]="formGroup.get('montant')?.valid && (formGroup.get('montant')?.value ??
+                   0) > 0"
+                >
+              </div>
+              @if (formGroup.get('montant')?.invalid && formGroup.get('montant')?.touched) {
+                <div class="mt-2 text-red-400 text-sm">
+                  @if (formGroup.get('montant')?.errors?.['required']) {
+                    <div class="flex items-center">
+                      <span class="material-icons text-sm mr-1">error</span>
+                      Le montant est requis
+                    </div>
+                  }
+                  @if (formGroup.get('montant')?.errors?.['min']) {
+                    <div class="flex items-center">
+                      <span class="material-icons text-sm mr-1">error</span>
+                      Le montant minimum est 100 FCFA
+                    </div>
+                  }
+                  @if (formGroup.get('montant')?.errors?.['insufficientFunds']) {
+                    <div class="flex items-center">
+                      <span class="material-icons text-sm mr-1">error</span>
+                      Solde insuffisant ({{ soldeDisponible() | number:'1.2-2' }} FCFA disponible)
+                    </div>
+                  }
+                </div>
+              }
+
+              <!-- Quick Amounts -->
+              <div class="mt-4">
+                <div class="text-xs text-gray-400 mb-2">Montants suggérés :</div>
+                <div class="flex flex-wrap gap-2">
+                  @for (amount of getSuggestedAmounts(); track amount) {
+                    <button type="button"
+                            (click)="setQuickAmount(amount)"
+                            class="px-4 py-2 bg-gray-800 hover:bg-gray-700 text-gray-300 rounded-lg transition-colors text-sm">
+                      {{ amount }} FCFA
+                    </button>
+                  }
+                </div>
+              </div>
+            </div>
+
+            <!-- Description -->
+            <div>
+              <label for="description" class="block text-sm font-medium text-gray-300 mb-3 flex items-center">
+                <span class="material-icons text-gray-400 text-base mr-2">notes</span>
+                Description (optionnel)
+              </label>
+              <textarea
+                id="description"
+                name="description"
+                formControlName="description"
+                rows="2"
+                placeholder="Ex: Retrait pour courses, Retrait d'urgence, etc."
+                class="w-full bg-gray-900/50 border border-gray-700 rounded-xl py-3 px-4 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-gray-500/50 focus:border-gray-500/50 transition-all resize-none"
+              ></textarea>
+            </div>
+
+            <!-- Résumé -->
+            @if (montantEstValide()) {
+              <div class="bg-gradient-to-br from-gray-800/60 to-gray-900/60 backdrop-blur-sm rounded-xl border border-gray-700/30 p-6">
+                <h3 class="text-lg font-semibold text-white mb-4 flex items-center">
+                  <span class="material-icons text-red-400 mr-2">receipt</span>
+                  Récapitulatif du retrait
+                </h3>
+                <div class="space-y-3">
+                  <div class="flex justify-between items-center">
+                    <span class="text-gray-400">Montant retiré</span>
+                    <span class="text-white font-semibold">{{ getMontantActuel() | number:'1.2-2' }} FCFA</span>
+                  </div>
+                  <div class="flex justify-between items-center">
+                    <span class="text-gray-400">Type de retrait</span>
+                    <span class="text-amber-300">
+                      {{ getTypeRetraitFormate() }}
+                    </span>
+                  </div>
+                  <div class="flex justify-between items-center">
+                    <span class="text-gray-400">Solde actuel</span>
+                    <span class="text-emerald-400">{{ soldeDisponible() | number:'1.2-2' }} FCFA</span>
+                  </div>
+                  <div class="border-t border-gray-700/50 pt-3">
+                    <div class="flex justify-between items-center">
+                      <span class="text-gray-300 font-medium">Nouveau solde</span>
+                      <span class="text-xl font-bold" [class]="getNouveauSolde() >= 0 ? 'text-emerald-400' : 'text-red-400'">
+                        {{ getNouveauSolde() | number:'1.2-2' }} FCFA
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            }
+
+            <!-- Info Section -->
+            <div class="bg-gradient-to-br from-gray-800/60 to-gray-900/60 backdrop-blur-sm rounded-xl border border-gray-700/30 p-6">
+              <h3 class="text-lg font-semibold text-white mb-4 flex items-center">
+                <span class="material-icons text-red-400 mr-2">info</span>
+                Informations importantes
+              </h3>
+              <ul class="space-y-3 text-sm text-gray-300">
+                <li class="flex items-start">
+                  <span class="material-icons text-red-400 text-sm mt-0.5 mr-2">check_circle</span>
+                  <span>Les retraits sont traités immédiatement</span>
+                </li>
+                <li class="flex items-start">
+                  <span class="material-icons text-red-400 text-sm mt-0.5 mr-2">check_circle</span>
+                  <span>Montant minimum : 100 FCFA</span>
+                </li>
+                <li class="flex items-start">
+                  <span class="material-icons text-red-400 text-sm mt-0.5 mr-2">check_circle</span>
+                  <span>Limite quotidienne : 1 000 FCFA</span>
+                </li>
+                <li class="flex items-start">
+                  <span class="material-icons text-red-400 text-sm mt-0.5 mr-2">check_circle</span>
+                  <span>Aucun frais pour les retraits EGB</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="pt-6 border-t border-gray-700/50">
+              <div class="flex flex-col sm:flex-row items-center justify-between gap-6">
+                <div class="text-sm text-gray-400">
+                  <div class="flex items-center">
+                    <span class="material-icons text-sm mr-2">shield</span>
+                    <span>Transaction sécurisée • Traitement immédiat</span>
+                  </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                  <a [routerLink]="['/operations', numcompte()]"
+                     class="px-8 py-3 border border-gray-600 text-gray-300 hover:bg-gray-800 hover:text-white rounded-xl transition-all hover:scale-105 inline-flex items-center">
+                    <span class="material-icons mr-2">close</span>
+                    Annuler
+                  </a>
+                  <button type="submit"
+                          mat-raised-button
+                          [disabled]="formGroup.invalid || isLoading()"
+                          class="px-8 py-3 bg-gradient-to-r from-red-600 to-rose-600 text-white font-semibold rounded-xl hover:from-red-700 hover:to-rose-700 transition-all hover:scale-105 shadow-xl shadow-red-600/25 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100">
+                    @if (isLoading()) {
+                      <span class="material-icons animate-spin mr-2">sync</span>
+                      Traitement...
+                    } @else {
+                      <span class="material-icons mr-2">remove_circle</span>
+                      Retirer
+                    }
+                  </button>
+                </div>
+              </div>
+            </div>
+
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Security Info -->
+    <div class="bg-gradient-to-br from-gray-800/90 via-gray-900/90 to-gray-950/90 backdrop-blur-xl rounded-3xl border border-gray-700/50 p-8 mb-12">
+      <h2 class="text-2xl font-bold text-white mb-6 flex items-center">
+        <span class="material-icons text-red-400 mr-2">security</span>
+        Retraits sécurisés
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="text-center p-6 rounded-xl bg-gradient-to-br from-gray-800/60 to-gray-900/60 border border-gray-700/30">
+          <div class="w-12 h-12 rounded-full bg-gradient-to-br from-red-500/20 to-red-600/10 flex items-center justify-center mx-auto mb-4">
+            <span class="material-icons text-red-400">lock</span>
+          </div>
+          <h3 class="text-lg font-semibold text-white mb-2">Protection maximale</h3>
+          <p class="text-gray-400 text-sm">Verification 2FA et surveillance anti-fraude en temps réel</p>
+        </div>
+        <div class="text-center p-6 rounded-xl bg-gradient-to-br from-gray-800/60 to-gray-900/60 border border-gray-700/30">
+          <div class="w-12 h-12 rounded-full bg-gradient-to-br from-orange-500/20 to-orange-600/10 flex items-center justify-center mx-auto mb-4">
+            <span class="material-icons text-orange-400">bolt</span>
+          </div>
+          <h3 class="text-lg font-semibold text-white mb-2">Instantané</h3>
+          <p class="text-gray-400 text-sm">Retraits disponibles immédiatement après confirmation</p>
+        </div>
+        <div class="text-center p-6 rounded-xl bg-gradient-to-br from-gray-800/60 to-gray-900/60 border border-gray-700/30">
+          <div class="w-12 h-12 rounded-full bg-gradient-to-br from-amber-500/20 to-amber-600/10 flex items-center justify-center mx-auto mb-4">
+            <span class="material-icons text-amber-400">notifications</span>
+          </div>
+          <h3 class="text-lg font-semibold text-white mb-2">Notifications</h3>
+          <p class="text-gray-400 text-sm">Alertes SMS/email pour chaque transaction</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <div class="max-w-4xl mx-auto mt-12 pt-8 border-t border-gray-700/50">
+    <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+      <div class="text-sm text-gray-500">
+        <span class="material-icons text-red-400 text-sm align-middle mr-1">verified</span>
+        EGB Bank • Retraits sécurisés
+      </div>
+      <div class="text-xs text-gray-500">
+        Compte : {{ numcompte() }} •
+        Limite : 1 000 FCFA/jour •
+        Dernière mise à jour : {{ lastUpdate() | date:'HH:mm' }}
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type=number] {
+  -moz-appearance: textfield;
+}
+</style>

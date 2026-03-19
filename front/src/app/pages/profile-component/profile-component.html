@@ -1,0 +1,63 @@
+<div class="profile-container">
+  <h1>Mon Profil</h1>
+
+  @if (client()) {
+    <div class="profile-card">
+      <h2>Informations personnelles</h2>
+      <form [formGroup]="profileForm" (ngSubmit)="updateProfile()">
+        <div class="form-group">
+          <label for="nom">Nom</label>
+          <input type="text" id="nom" formControlName="nom" required>
+        </div>
+
+        <div class="form-group">
+          <label for="prenom">Prénom</label>
+          <input type="text" id="prenom" formControlName="prenom" required>
+        </div>
+
+        <div class="form-group">
+          <label for="dateNais">Date de naissance</label>
+          <input type="date" id="dateNais" formControlName="dateNais" required>
+        </div>
+
+        <div class="form-group">
+          <label for="sexe">Sexe</label>
+          <select id="sexe" formControlName="sexe" required>
+            <option value="M">Masculin</option>
+            <option value="F">Féminin</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="adresse">Adresse</label>
+          <input type="text" id="adresse" formControlName="adresse" required>
+        </div>
+
+        <div class="form-group">
+          <label for="tel">Téléphone</label>
+          <input type="tel" id="tel" formControlName="tel" required>
+        </div>
+
+        <div class="form-group">
+          <label for="courriel">Email</label>
+          <input type="email" id="courriel" formControlName="courriel" required>
+        </div>
+
+        <div class="form-group">
+          <label for="nationalite">Nationalité</label>
+          <input type="text" id="nationalite" formControlName="nationalite" required>
+        </div>
+
+        <button type="submit" [disabled]="!profileForm.valid || isLoading">
+          @if (isLoading()) {
+            Mise à jour...
+          } @else {
+            Mettre à jour
+          }
+        </button>
+      </form>
+    </div>
+  } @else {
+    <p>Chargement du profil...</p>
+  }
+</div>

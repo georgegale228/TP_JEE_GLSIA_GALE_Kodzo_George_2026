@@ -1,0 +1,479 @@
+<!-- Background effects - plus doux -->
+<div class="fixed inset-0 overflow-hidden pointer-events-none">
+  <div class="absolute -top-1/2 -left-1/2 w-[200%] h-[200%] bg-gradient-to-br from-blue-100/30 via-transparent to-emerald-100/20 blur-3xl"></div>
+  <div class="absolute top-1/3 -right-24 w-96 h-96 bg-gradient-to-tr from-amber-100/20 via-transparent to-cyan-100/20 rounded-full blur-3xl"></div>
+  <div class="absolute -bottom-24 left-1/4 w-80 h-80 bg-gradient-to-r from-emerald-100/20 via-teal-100/15 to-transparent rounded-full blur-3xl"></div>
+</div>
+
+<div class="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50/30 to-emerald-50/20 p-4 md:p-8 relative">
+  <!-- En-tête convivial -->
+  <div class="max-w-7xl mx-auto mb-10 relative z-10">
+    <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 mb-10">
+      <div class="flex items-center">
+        <div class="relative">
+          <div class="w-14 h-14 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-xl shadow-lg shadow-blue-200/50 flex items-center justify-center mr-4 ring-2 ring-blue-100">
+            <span class="text-white font-bold text-xl tracking-tight">EGB</span>
+          </div>
+          <div class="absolute -inset-2 bg-gradient-to-r from-blue-400 to-cyan-400 rounded-xl opacity-0 group-hover:opacity-10 blur-lg transition-all duration-500"></div>
+        </div>
+        <div class="ml-2">
+          <h1 class="text-2xl md:text-3xl font-bold text-slate-800 mb-1 tracking-tight">Gestion des Comptes</h1>
+          <p class="text-slate-600 text-sm flex items-center">
+            <span class="material-icons text-blue-500 text-sm mr-2">person</span>
+            Bienvenue, <span class="text-blue-600 font-medium ml-1">{{ client().prenom }} {{ client().nom }}</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Stats Cards - couleurs chaleureuses -->
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+        <div class="bg-white/80 backdrop-blur-lg rounded-xl border border-slate-200 p-4 hover:border-blue-300 hover:shadow-lg transition-all duration-300 hover:scale-[1.02] shadow-sm">
+          <div class="text-slate-500 text-xs mb-2 uppercase tracking-wider">Comptes actifs</div>
+          <div class="text-slate-800 text-2xl font-bold tracking-tight">{{ comptes.length }}</div>
+        </div>
+        <div class="bg-white/80 backdrop-blur-lg rounded-xl border border-slate-200 p-4 hover:border-emerald-300 hover:shadow-lg transition-all duration-300 hover:scale-[1.02] shadow-sm">
+          <div class="text-slate-500 text-xs mb-2 uppercase tracking-wider">Solde total</div>
+          <div class="text-emerald-600 text-2xl font-bold tracking-tight">{{ getTotalBalance() | number:'1.2-2' }} <span class="text-emerald-500/70 text-sm">FCFA</span></div>
+        </div>
+        <div class="bg-white/80 backdrop-blur-lg rounded-xl border border-slate-200 p-4 hover:border-amber-300 hover:shadow-lg transition-all duration-300 hover:scale-[1.02] shadow-sm">
+          <div class="text-slate-500 text-xs mb-2 uppercase tracking-wider">Statut</div>
+          <div class="flex items-center">
+            <div class="w-2 h-2 bg-gradient-to-r from-emerald-500 to-emerald-400 rounded-full mr-3 animate-pulse"></div>
+            <span class="text-emerald-600 font-medium text-sm">Actif</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick actions - raffiné -->
+    <div class="flex items-center justify-between mb-8">
+      <div class="flex items-center space-x-3">
+        <div class="w-2 h-2 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-full animate-pulse"></div>
+        <span class="text-sm text-slate-600 tracking-wide">Interface client • Session sécurisée</span>
+      </div>
+      <button mat-button (click)="getComptes()"
+              class="text-slate-600 hover:text-blue-600 flex items-center transition-all duration-300 hover:scale-105 px-3 py-1.5 rounded-lg hover:bg-blue-50">
+        <span class="material-icons text-base mr-2">refresh</span>
+        <span class="text-sm font-medium">Actualiser</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-8 relative z-10">
+    <!-- Carte de création de compte - couleurs chaleureuses -->
+    <div class="lg:col-span-1">
+      <div class="relative">
+        <!-- Card with soft border effect -->
+        <div class="absolute -inset-0.5 bg-gradient-to-br from-blue-200/30 via-amber-100/20 to-emerald-200/30 rounded-2xl blur opacity-50 group-hover:opacity-70 transition duration-1000"></div>
+        <div class="relative bg-white/95 backdrop-blur-xl rounded-2xl shadow-xl border border-slate-200/80 p-7 sticky top-8 overflow-hidden">
+          <!-- Decorative elements subtils -->
+          <div class="absolute top-0 right-0 w-40 h-40 bg-gradient-to-br from-blue-100/20 to-transparent rounded-full -translate-y-20 translate-x-20"></div>
+          <div class="absolute bottom-0 left-0 w-32 h-32 bg-gradient-to-tr from-amber-100/20 to-transparent rounded-full translate-y-16 -translate-x-16"></div>
+
+          <div class="relative">
+            <div class="text-center mb-9">
+              <div class="inline-flex items-center justify-center w-20 h-20 mb-5 mx-auto relative">
+                <div class="absolute inset-0 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-full animate-pulse opacity-15"></div>
+                <div class="relative w-20 h-20 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-full flex items-center justify-center shadow-lg ring-2 ring-blue-100">
+                  <span class="material-icons text-white text-3xl">add_business</span>
+                </div>
+              </div>
+              <h2 class="text-xl font-bold text-slate-800 mb-3 tracking-tight">
+                Nouveau Compte
+              </h2>
+              <p class="text-slate-600 text-sm tracking-wide">Sélectionnez le type de compte à créer</p>
+            </div>
+
+            <form [formGroup]="formGroup" (submit)="submit($event)" class="space-y-7">
+              <!-- Type Selection with friendly cards -->
+              <div class="space-y-4">
+                @for (type of accountTypes; track type.value) {
+                  <label class="block cursor-pointer group">
+                    <input type="radio"
+                           [value]="type.value"
+                           formControlName="accountForm"
+                           class="hidden">
+                    <div class="relative p-5 rounded-xl border-2 transition-all duration-300
+                        {{ formGroup.get('accountForm')?.value === type.value
+                          ? 'border-blue-400 bg-gradient-to-r from-blue-50 to-cyan-50/50 shadow-lg shadow-blue-100/50'
+                          : 'border-slate-200 bg-white hover:border-blue-300 hover:bg-blue-50/30 shadow-sm' }}">
+                      <!-- Selection indicator amélioré -->
+                      <div class="absolute top-4 right-4 w-6 h-6 rounded-full border-2 flex items-center justify-center
+                          {{ formGroup.get('accountForm')?.value === type.value
+                            ? 'border-blue-500 bg-gradient-to-r from-blue-500 to-cyan-500 shadow-md'
+                            : 'border-slate-300 bg-white' }}">
+                        @if (formGroup.get('accountForm')?.value === type.value) {
+                          <div class="w-1.5 h-1.5 rounded-full bg-white shadow-sm"></div>
+                        }
+                      </div>
+
+                      <div class="flex items-center">
+                        <div class="w-14 h-14 rounded-xl flex items-center justify-center mr-5 relative overflow-hidden shadow-md"
+                             [class]="type.bgClass">
+                          <div class="absolute inset-0 opacity-10" [class]="type.gradientClass"></div>
+                          <span class="material-icons relative z-10 text-xl" [class]="type.colorClass">{{ type.icon }}</span>
+                        </div>
+                        <div class="flex-1">
+                          <div class="text-slate-800 font-semibold text-base tracking-tight">{{ type.label }}</div>
+                          <div class="text-slate-600 text-xs mt-2 leading-relaxed">{{ type.description }}</div>
+                          <div class="flex items-center mt-3">
+                            <span class="text-xs px-3 py-1.5 rounded-full font-medium tracking-wide shadow-sm" [class]="type.badgeClass">
+                              {{ type.badgeText }}
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </label>
+                }
+              </div>
+
+              <!-- Submit Button convivial -->
+              <button
+                mat-flat-button
+                [disabled]="formGroup.invalid || isSubmitting"
+                type="submit"
+                class="w-full bg-gradient-to-r from-blue-500 to-cyan-500 text-white font-semibold py-4 rounded-xl
+                       hover:from-blue-600 hover:to-cyan-600 transition-all duration-300
+                       shadow-lg hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed
+                       relative overflow-hidden group transform hover:scale-[1.02] active:scale-[0.98]">
+                <!-- Animated background amélioré -->
+                <div class="absolute inset-0 bg-gradient-to-r from-blue-400 to-cyan-400 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+
+                <span class="relative flex items-center justify-center text-base tracking-wide">
+                  @if (isSubmitting) {
+                    <svg class="animate-spin h-5 w-5 mr-3 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                      <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                      <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                    <span class="tracking-wide">Création en cours...</span>
+                  } @else {
+                    Créer le compte
+                    <span class="material-icons ml-3 group-hover:translate-x-1.5 transition-transform duration-300">arrow_forward</span>
+                  }
+                </span>
+              </button>
+            </form>
+
+            <!-- Benefits Section améliorée -->
+            <div class="mt-10 pt-7 border-t border-slate-200">
+              <h3 class="text-sm font-semibold text-slate-700 mb-5 flex items-center tracking-wide">
+                <span class="material-icons text-blue-500 text-base mr-2.5">verified</span>
+                Avantages exclusifs
+              </h3>
+              <div class="space-y-4">
+                <div class="flex items-center p-4 rounded-xl bg-gradient-to-r from-blue-50/50 to-cyan-50/50 border border-slate-200 hover:border-emerald-300 hover:bg-gradient-to-r hover:from-emerald-50/50 hover:to-teal-50/50 transition-all duration-300 shadow-sm">
+                  <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-100 to-emerald-50 flex items-center justify-center mr-4 shadow-sm">
+                    <span class="material-icons text-emerald-500 text-base">flash_on</span>
+                  </div>
+                  <div>
+                    <div class="text-slate-800 text-sm font-medium tracking-tight">Ouverture instantanée</div>
+                    <div class="text-slate-600 text-xs mt-0.5">Compte actif en 30 secondes</div>
+                  </div>
+                </div>
+                <div class="flex items-center p-4 rounded-xl bg-gradient-to-r from-blue-50/50 to-cyan-50/50 border border-slate-200 hover:border-blue-300 hover:bg-gradient-to-r hover:from-blue-50 hover:to-cyan-50 transition-all duration-300 shadow-sm">
+                  <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-100 to-blue-50 flex items-center justify-center mr-4 shadow-sm">
+                    <span class="material-icons text-blue-500 text-base">shield</span>
+                  </div>
+                  <div>
+                    <div class="text-slate-800 text-sm font-medium tracking-tight">Sécurité bancaire</div>
+                    <div class="text-slate-600 text-xs mt-0.5">Cryptage 256-bit • Assuré</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section des comptes - thème clair et accueillant -->
+    <div class="lg:col-span-2">
+      <!-- Header with enhanced stats -->
+      <div class="mb-9">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-6 mb-7">
+          <div>
+            <h2 class="text-2xl font-bold text-slate-800 mb-3 tracking-tight">Vos comptes bancaires</h2>
+            <p class="text-slate-600 tracking-wide">Gérez tous vos comptes en un seul endroit</p>
+          </div>
+          <div class="flex items-center space-x-4">
+            <div class="hidden sm:flex items-center text-sm text-slate-600 bg-blue-50/50 px-4 py-2 rounded-lg border border-slate-200">
+              <span class="material-icons text-base mr-2.5">filter_list</span>
+              <span class="tracking-wide">Tous les comptes</span>
+            </div>
+            <button mat-button (click)="getComptes()"
+                    class="text-slate-600 hover:text-blue-600 flex items-center transition-all duration-300 hover:scale-105 px-3 py-2 rounded-lg hover:bg-blue-50">
+              <span class="material-icons text-base mr-2">sync</span>
+              <span class="text-sm font-medium">Actualiser</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Quick Stats améliorés -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-8">
+          <div class="bg-gradient-to-br from-blue-50 to-blue-100/50 border-2 border-blue-200 rounded-xl p-5 shadow-sm">
+            <div class="text-slate-600 text-xs mb-2 uppercase tracking-wider">Comptes Courant</div>
+            <div class="text-blue-600 text-2xl font-bold tracking-tight">{{ getCountByType('COURANT') }}</div>
+          </div>
+          <div class="bg-gradient-to-br from-emerald-50 to-emerald-100/50 border-2 border-emerald-200 rounded-xl p-5 shadow-sm">
+            <div class="text-slate-600 text-xs mb-2 uppercase tracking-wider">Comptes Épargne</div>
+            <div class="text-emerald-600 text-2xl font-bold tracking-tight">{{ getCountByType('EPARGNE') }}</div>
+          </div>
+          <div class="bg-gradient-to-br from-amber-50 to-amber-100/50 border-2 border-amber-200 rounded-xl p-5 shadow-sm">
+            <div class="text-slate-600 text-xs mb-2 uppercase tracking-wider">Dernière activité</div>
+            <div class="text-amber-600 text-xl font-bold tracking-tight">{{ getLastUpdate() | date:'HH:mm' }}</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Accounts Table conviviale -->
+      @if (isLoading) {
+        <!-- Loading Skeleton amélioré -->
+        <div class="bg-white/95 backdrop-blur-xl rounded-2xl shadow-lg border-2 border-slate-200 p-10">
+          <div class="flex flex-col items-center justify-center space-y-8">
+            <div class="w-20 h-20 rounded-full bg-gradient-to-r from-slate-200 to-slate-100 animate-pulse shadow-sm"></div>
+            <div class="space-y-4 w-full max-w-md">
+              <div class="h-3.5 bg-slate-200 rounded animate-pulse"></div>
+              <div class="h-3.5 bg-slate-200 rounded animate-pulse w-3/4 mx-auto"></div>
+            </div>
+          </div>
+        </div>
+      } @else if (comptes.length > 0) {
+        <div class="relative">
+          <!-- Enhanced glow effect subtil -->
+          <div class="absolute -inset-0.5 bg-gradient-to-br from-blue-100/20 via-emerald-100/10 to-amber-100/20 rounded-2xl blur opacity-30"></div>
+          <div class="relative bg-white/95 backdrop-blur-xl rounded-2xl shadow-lg border-2 border-slate-200 overflow-hidden">
+            <!-- Table Header amélioré -->
+            <div class="border-b-2 border-slate-200 bg-gradient-to-r from-slate-50 to-blue-50/30 px-7 py-5">
+              <div class="flex items-center justify-between">
+                <div class="text-slate-800 font-semibold tracking-wide">Liste des comptes</div>
+                <div class="text-sm text-slate-600 font-medium">{{ comptes.length }} compte(s)</div>
+              </div>
+            </div>
+
+            <!-- Table Content améliorée -->
+            <div class="overflow-x-auto">
+              <table class="w-full">
+                <thead>
+                  <tr class="bg-gradient-to-r from-slate-50 to-blue-50/20 border-b border-slate-200">
+                    <th class="py-5 px-7 text-left">
+                      <div class="flex items-center">
+                        <span class="text-slate-700 font-semibold text-sm tracking-wide uppercase">Compte</span>
+                      </div>
+                    </th>
+                    <th class="py-5 px-7 text-left">
+                      <span class="text-slate-700 font-semibold text-sm tracking-wide uppercase">Type</span>
+                    </th>
+                    <th class="py-5 px-7 text-left">
+                      <span class="text-slate-700 font-semibold text-sm tracking-wide uppercase">Solde</span>
+                    </th>
+                    <th class="py-5 px-7 text-left">
+                      <span class="text-slate-700 font-semibold text-sm tracking-wide uppercase">Création</span>
+                    </th>
+                    <th class="py-5 px-7 text-left">
+                      <span class="text-slate-700 font-semibold text-sm tracking-wide uppercase">Statut</span>
+                    </th>
+                    <th class="py-5 px-7 text-left">
+                      <span class="text-slate-700 font-semibold text-sm tracking-wide uppercase">Actions</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (compte of comptes; track compte.num; let i = $index) {
+                    <tr class="border-t border-slate-100 hover:bg-gradient-to-r hover:from-blue-50/20 hover:to-cyan-50/20 transition-all duration-300 animate-fade-in"
+                        [style.animation-delay]="i * 0.05 + 's'">
+                      <!-- Account Number amélioré -->
+                      <td class="py-5 px-7">
+                        <div class="flex items-center group">
+                          <div class="relative">
+                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-slate-50 to-slate-100 flex items-center justify-center mr-5 ring-1 ring-slate-200 shadow-sm">
+                              <span class="material-icons text-slate-500">credit_card</span>
+                            </div>
+                            <div class="absolute -inset-1 bg-gradient-to-r from-blue-200 to-cyan-200 rounded-xl opacity-0 group-hover:opacity-20 blur transition-opacity duration-500"></div>
+                          </div>
+                          <div>
+                            <div class="text-slate-800 font-mono text-sm tracking-wider font-medium">{{ formatAccountNumber(compte.num) }}</div>
+                            <button (click)="copyToClipboard(compte.num)"
+                                    class="text-xs text-slate-500 hover:text-blue-500 transition-all duration-300 flex items-center mt-1.5 group/copy">
+                              <span class="material-icons text-xs mr-1.5 group-hover/copy:scale-110 transition-transform">content_copy</span>
+                              <span class="group-hover/copy:underline">Copier</span>
+                            </button>
+                          </div>
+                        </div>
+                      </td>
+
+                      <!-- Account Type amélioré -->
+                      <td class="py-5 px-7">
+                        <div class="flex items-center">
+                          <div class="w-12 h-12 rounded-xl mr-4 relative overflow-hidden shadow-sm"
+                               [class]="compte.type === 'COURANT' ? 'bg-gradient-to-br from-blue-50 to-blue-100/50 border-2 border-blue-200' : 'bg-gradient-to-br from-emerald-50 to-emerald-100/50 border-2 border-emerald-200'">
+                            <div class="absolute inset-0"
+                                 [class]="compte.type === 'COURANT' ? 'bg-gradient-to-br from-blue-100/20 to-transparent' : 'bg-gradient-to-br from-emerald-100/20 to-transparent'"></div>
+                            <span class="material-icons relative z-10 text-base"
+                                  [class]="compte.type === 'COURANT' ? 'text-blue-500' : 'text-emerald-500'">
+                              {{ compte.type === 'COURANT' ? 'account_balance' : 'savings' }}
+                            </span>
+                          </div>
+                          <div>
+                            <div class="text-slate-800 text-sm font-semibold tracking-tight">
+                              {{ compte.type === 'COURANT' ? 'Courant' : 'Épargne' }}
+                            </div>
+                            <div class="text-slate-500 text-xs mt-0.5 tracking-wide">{{ getAccountTypeDescription(compte.type) }}</div>
+                          </div>
+                        </div>
+                      </td>
+
+                      <!-- Balance amélioré -->
+                      <td class="py-5 px-7">
+                        <div class="flex items-center">
+                          <span class="text-lg font-bold tracking-tight {{ compte.solde >= 0 ? 'text-emerald-600' : 'text-red-500' }}">
+                            {{ compte.solde | number:'1.2-2' }} <span class="text-sm opacity-80">FCFA</span>
+                          </span>
+                          @if (compte.solde > 5000) {
+                            <span class="material-icons text-emerald-500 text-base ml-2.5" title="Solde élevé">trending_up</span>
+                          } @else if (compte.solde < 0) {
+                            <span class="material-icons text-red-500 text-base ml-2.5" title="Découvert">warning</span>
+                          }
+                        </div>
+                      </td>
+
+                      <!-- Creation Date amélioré -->
+                      <td class="py-5 px-7">
+                        <div class="text-slate-800 text-sm font-medium">{{ compte.dateCreation | date:'dd MMM yyyy' }}</div>
+                        <div class="text-slate-500 text-xs mt-0.5 tracking-wide">à {{ compte.dateCreation | date:'HH:mm' }}</div>
+                      </td>
+
+                      <!-- Status amélioré -->
+                      <td class="py-5 px-7">
+                        @if (compte.actif) {
+                          <div class="inline-flex items-center px-4 py-2 rounded-full bg-gradient-to-r from-emerald-50 to-emerald-100/50 border-2 border-emerald-200 shadow-sm">
+                            <div class="w-2.5 h-2.5 bg-gradient-to-r from-emerald-500 to-emerald-400 rounded-full mr-2.5 animate-pulse"></div>
+                            <span class="text-emerald-600 text-xs font-semibold tracking-wide">Actif</span>
+                          </div>
+                        } @else {
+                          <div class="inline-flex items-center px-4 py-2 rounded-full bg-gradient-to-r from-red-50 to-red-100/50 border-2 border-red-200 shadow-sm">
+                            <div class="w-2.5 h-2.5 bg-gradient-to-r from-red-500 to-red-400 rounded-full mr-2.5"></div>
+                            <span class="text-red-600 text-xs font-semibold tracking-wide">Inactif</span>
+                          </div>
+                        }
+                      </td>
+
+                      <!-- Actions améliorées -->
+                      <td class="py-5 px-7">
+                        <button
+                          (click)="redirect(compte.num)"
+                          class="px-5 py-2.5 bg-gradient-to-r from-blue-500 to-cyan-500 text-white text-sm font-medium rounded-xl
+                                 hover:from-blue-600 hover:to-cyan-600 transition-all duration-300
+                                 shadow-md hover:shadow-lg
+                                 flex items-center relative overflow-hidden group transform hover:scale-[1.03] active:scale-[0.98]">
+                          <div class="absolute inset-0 bg-gradient-to-r from-blue-400 to-cyan-400 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                          <span class="material-icons text-sm mr-2.5 relative z-10">payments</span>
+                          <span class="relative z-10 tracking-wide">Opérations</span>
+                        </button>
+                      </td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Footer Summary amélioré -->
+            <div class="border-t-2 border-slate-200 bg-gradient-to-r from-slate-50 to-blue-50/30 px-7 py-5">
+              <div class="flex flex-col sm:flex-row items-center justify-between gap-5">
+                <div class="flex items-center text-sm font-medium">
+                  <span class="material-icons text-slate-500 text-base mr-2.5">summarize</span>
+                  <span class="text-slate-600">Résumé •</span>
+                  <span class="text-slate-800 ml-1">{{ comptes.length }} compte(s)</span>
+                </div>
+                <div class="flex items-center text-sm font-medium">
+                  <span class="material-icons text-emerald-500 text-base mr-2.5">account_balance_wallet</span>
+                  <span class="text-slate-600">Total •</span>
+                  <span class="text-emerald-600 ml-1">{{ getTotalBalance() | number:'1.2-2' }} FCFA</span>
+                </div>
+                <div class="flex items-center text-sm font-medium">
+                  <span class="material-icons text-amber-500 text-base mr-2.5">update</span>
+                  <span class="text-slate-600">Màj •</span>
+                  <span class="text-amber-600 ml-1">{{ getLastUpdate() | date:'HH:mm:ss' }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      } @else {
+        <!-- Empty State convivial -->
+        <div class="relative">
+          <div class="absolute -inset-0.5 bg-gradient-to-br from-blue-100/30 via-amber-100/20 to-emerald-100/30 rounded-2xl blur opacity-30"></div>
+          <div class="relative bg-white/95 backdrop-blur-xl rounded-2xl shadow-lg border-2 border-slate-200 p-14 text-center">
+            <div class="flex flex-col items-center justify-center">
+              <!-- Enhanced animated icon -->
+              <div class="relative mb-10">
+                <div class="w-28 h-28 rounded-full bg-gradient-to-br from-blue-50 to-cyan-50 border-2 border-blue-200 flex items-center justify-center shadow-lg">
+                  <span class="material-icons text-blue-400 text-5xl">account_balance</span>
+                </div>
+                <!-- Enhanced pulsing ring subtil -->
+                <div class="absolute inset-4 border-2 border-blue-200 rounded-full animate-ping opacity-20"></div>
+              </div>
+
+              <h3 class="text-2xl font-bold text-slate-800 mb-4 tracking-tight">Aucun compte bancaire</h3>
+              <p class="text-slate-600 max-w-md mb-10 leading-relaxed tracking-wide">
+                Commencez votre expérience bancaire en créant votre premier compte.
+                Choisissez entre un compte courant pour vos transactions quotidiennes
+                ou un compte épargne pour faire fructifier votre argent.
+              </p>
+
+              <button (click)="scrollToForm()"
+                      class="px-10 py-4 bg-gradient-to-r from-blue-500 to-cyan-500 text-white font-semibold rounded-xl
+                             hover:from-blue-600 hover:to-cyan-600 transition-all duration-300
+                             shadow-lg hover:shadow-xl
+                             flex items-center group transform hover:scale-[1.03] active:scale-[0.98]">
+                <span class="material-icons mr-3 group-hover:rotate-90 transition-transform duration-500">add_circle</span>
+                <span class="tracking-wide">Créer votre premier compte</span>
+              </button>
+
+              <!-- Tips améliorés -->
+              <div class="mt-12 pt-10 border-t-2 border-slate-200 w-full max-w-lg">
+                <h4 class="text-sm font-semibold text-slate-700 mb-6 tracking-wide">Pourquoi ouvrir un compte ?</h4>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 text-left">
+                  <div class="flex items-start p-4 rounded-xl bg-gradient-to-r from-blue-50/50 to-cyan-50/50 border border-slate-200 hover:border-emerald-300 transition-all duration-300">
+                    <span class="material-icons text-emerald-500 text-base mr-3 mt-0.5">check_circle</span>
+                    <div>
+                      <div class="text-slate-800 text-sm font-medium tracking-tight">Sécurité optimale</div>
+                      <div class="text-slate-600 text-xs mt-1">Vos fonds sont garantis</div>
+                    </div>
+                  </div>
+                  <div class="flex items-start p-4 rounded-xl bg-gradient-to-r from-blue-50/50 to-cyan-50/50 border border-slate-200 hover:border-blue-300 transition-all duration-300">
+                    <span class="material-icons text-blue-500 text-base mr-3 mt-0.5">speed</span>
+                    <div>
+                      <div class="text-slate-800 text-sm font-medium tracking-tight">Accès 24/7</div>
+                      <div class="text-slate-600 text-xs mt-1">Gestion en temps réel</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+
+  <!-- Footer amélioré -->
+  <div class="max-w-7xl mx-auto mt-14 pt-10 border-t-2 border-slate-200 relative z-10">
+    <div class="flex flex-col md:flex-row justify-between items-center gap-8">
+      <div class="text-sm text-slate-500 font-medium tracking-wide">
+        <span class="material-icons text-blue-500 text-sm align-middle mr-1.5">copyright</span>
+        © 2026 EGA Bank • <span class="text-slate-600">Client #{{ client().code }}</span>
+      </div>
+      <div class="flex items-center space-x-8">
+        <div class="flex items-center text-xs font-medium">
+          <div class="w-2.5 h-2.5 bg-gradient-to-r from-emerald-500 to-emerald-400 rounded-full mr-2.5 animate-pulse"></div>
+          <span class="text-emerald-600 tracking-wide">Système opérationnel</span>
+        </div>
+        <div class="h-5 w-px bg-slate-300"></div>
+        <div class="text-xs text-slate-500 font-medium tracking-wide">
+          {{ comptes.length }} compte(s) • {{ getTotalBalance() | number:'1.2-2' }} FCFA
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

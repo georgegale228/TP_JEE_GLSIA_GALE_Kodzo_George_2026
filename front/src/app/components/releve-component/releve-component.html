@@ -1,0 +1,190 @@
+<div class="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 p-6">
+  <div class="max-w-4xl mx-auto">
+    <!-- En-tête -->
+    <div class="mb-8">
+      <button (click)="retour()" class="flex items-center text-gray-400 hover:text-white transition-colors mb-4">
+        <span class="material-icons mr-2">arrow_back</span>
+        Retour aux comptes
+      </button>
+      <h1 class="text-3xl font-bold text-white mb-2">Relevé Bancaire</h1>
+      <p class="text-gray-400">Générez et téléchargez votre relevé de compte</p>
+    </div>
+
+    <!-- Formulaire de génération -->
+    <div class="bg-slate-800/50 backdrop-blur-xl rounded-2xl border border-slate-700/50 p-6 mb-8">
+      <h2 class="text-xl font-semibold text-white mb-6 flex items-center">
+        <span class="material-icons text-amber-400 mr-3">description</span>
+        Paramètres du relevé
+      </h2>
+
+      <form [formGroup]="releveForm" (ngSubmit)="genererReleve()" class="space-y-6">
+        <!-- Sélection du compte -->
+        <div>
+          <mat-form-field appearance="outline" class="w-full">
+            <mat-label>Compte</mat-label>
+            <mat-select formControlName="compteNum">
+              @for (compte of comptes(); track compte.num) {
+                <mat-option [value]="compte.num">
+                  {{ compte.num }} - {{ compte.type }} ({{ compte.solde | number:'1.2-2' }} FCFA)
+                </mat-option>
+              }
+            </mat-select>
+            @if (releveForm.get('compteNum')?.hasError('required') && releveForm.get('compteNum')?.touched) {
+              <mat-error>Veuillez sélectionner un compte</mat-error>
+            }
+          </mat-form-field>
+        </div>
+
+        <!-- Dates -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <mat-form-field appearance="outline" class="w-full">
+              <mat-label>Date de début</mat-label>
+              <input matInput type="date" formControlName="dateDebut">
+              @if (releveForm.get('dateDebut')?.hasError('required') && releveForm.get('dateDebut')?.touched) {
+                <mat-error>La date de début est requise</mat-error>
+              }
+            </mat-form-field>
+          </div>
+          <div>
+            <mat-form-field appearance="outline" class="w-full">
+              <mat-label>Date de fin</mat-label>
+              <input matInput type="date" formControlName="dateFin">
+              @if (releveForm.get('dateFin')?.hasError('required') && releveForm.get('dateFin')?.touched) {
+                <mat-error>La date de fin est requise</mat-error>
+              }
+            </mat-form-field>
+          </div>
+        </div>
+
+        <!-- Boutons d'action -->
+        <div class="flex flex-wrap gap-4">
+          <button mat-raised-button type="submit" [disabled]="isLoading()"
+                  class="bg-gradient-to-r from-amber-500 to-amber-600 text-white px-6 py-3 rounded-xl font-medium hover:from-amber-600 hover:to-amber-700 transition-all">
+            @if (isLoading()) {
+              <mat-spinner diameter="20" class="inline-block mr-2"></mat-spinner>
+              Génération...
+            } @else {
+              <span class="material-icons mr-2 align-middle">refresh</span>
+              Générer le relevé
+            }
+          </button>
+
+          @if (releve()) {
+            <button mat-raised-button type="button" (click)="telechargerTexte()"
+                    class="bg-gradient-to-r from-red-500 to-red-600 text-white px-6 py-3 rounded-xl font-medium hover:from-red-600 hover:to-red-700 transition-all">
+              <span class="material-icons mr-2 align-middle">text_snippet</span>
+              Télécharger TXT
+            </button>
+
+            <button mat-raised-button type="button" (click)="telechargerPDF()"
+                    class="bg-gradient-to-r from-red-500 to-red-600 text-white px-6 py-3 rounded-xl font-medium hover:from-red-600 hover:to-red-700 transition-all">
+              <span class="material-icons mr-2 align-middle">picture_as_pdf</span>
+              Télécharger PDF
+            </button>
+          }
+        </div>
+      </form>
+    </div>
+
+    <!-- Aperçu du relevé -->
+    @if (releve()) {
+      <div class="bg-slate-800/50 backdrop-blur-xl rounded-2xl border border-slate-700/50 p-6">
+        <h2 class="text-xl font-semibold text-white mb-6 flex items-center">
+          <span class="material-icons text-emerald-400 mr-3">preview</span>
+          Aperçu du relevé
+        </h2>
+
+        <!-- Informations du compte -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+          <div class="bg-slate-700/30 rounded-xl p-4">
+            <h3 class="text-sm font-medium text-gray-400 mb-3">Informations du compte</h3>
+            <div class="space-y-2">
+              <p class="text-white"><span class="text-gray-400">Numéro:</span> {{ releve()?.numeroCompte }}</p>
+              <p class="text-white"><span class="text-gray-400">Type:</span> {{ releve()?.typeCompte }}</p>
+              <p class="text-white"><span class="text-gray-400">Titulaire:</span> {{ releve()?.nomClient }}</p>
+              <p class="text-white"><span class="text-gray-400">Code client:</span> {{ releve()?.codeClient }}</p>
+            </div>
+          </div>
+
+          <div class="bg-slate-700/30 rounded-xl p-4">
+            <h3 class="text-sm font-medium text-gray-400 mb-3">Période</h3>
+            <div class="space-y-2">
+              <p class="text-white"><span class="text-gray-400">Du:</span> {{ releve()?.dateDebut | date:'dd/MM/yyyy' }}</p>
+              <p class="text-white"><span class="text-gray-400">Au:</span> {{ releve()?.dateFin | date:'dd/MM/yyyy' }}</p>
+              <p class="text-white"><span class="text-gray-400">Généré le:</span> {{ releve()?.dateGeneration | date:'dd/MM/yyyy HH:mm' }}</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Résumé financier -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+          <div class="bg-gradient-to-br from-blue-500/20 to-blue-600/10 rounded-xl p-4 border border-blue-500/30">
+            <p class="text-gray-400 text-sm mb-1">Solde actuel</p>
+            <p class="text-2xl font-bold text-blue-400">{{ releve()?.soldeActuel | number:'1.2-2' }}</p>
+            <p class="text-gray-500 text-xs">FCFA</p>
+          </div>
+
+          <div class="bg-gradient-to-br from-emerald-500/20 to-emerald-600/10 rounded-xl p-4 border border-emerald-500/30">
+            <p class="text-gray-400 text-sm mb-1">Total crédits</p>
+            <p class="text-2xl font-bold text-emerald-400">+{{ releve()?.totalCredits | number:'1.2-2' }}</p>
+            <p class="text-gray-500 text-xs">FCFA</p>
+          </div>
+
+          <div class="bg-gradient-to-br from-blue-500/20 to-blue-600/10 rounded-xl p-4 border border-blue-500/30">
+            <p class="text-gray-400 text-sm mb-1">Total débits</p>
+            <p class="text-2xl font-bold text-blue-400">-{{ releve()?.totalDebits | number:'1.2-2' }}</p>
+            <p class="text-gray-500 text-xs">FCFA</p>
+          </div>
+
+          <div class="bg-gradient-to-br from-purple-500/20 to-purple-600/10 rounded-xl p-4 border border-purple-500/30">
+            <p class="text-gray-400 text-sm mb-1">Transactions</p>
+            <p class="text-2xl font-bold text-purple-400">{{ releve()?.nombreTransactions }}</p>
+            <p class="text-gray-500 text-xs">opérations</p>
+          </div>
+        </div>
+
+        <!-- Liste des transactions -->
+        @if (releve()?.transactions && releve()!.transactions.length > 0) {
+          <div class="overflow-x-auto">
+            <table class="w-full">
+              <thead>
+                <tr class="border-b border-slate-700">
+                  <th class="text-left py-3 px-4 text-gray-400 font-medium">Date</th>
+                  <th class="text-left py-3 px-4 text-gray-400 font-medium">Type</th>
+                  <th class="text-right py-3 px-4 text-gray-400 font-medium">Montant</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (tx of releve()?.transactions; track tx.id) {
+                  <tr class="border-b border-slate-700/50 hover:bg-slate-700/30 transition-colors">
+                    <td class="py-3 px-4 text-gray-300">{{ tx.date | date:'dd/MM/yyyy HH:mm' }}</td>
+                    <td class="py-3 px-4">
+                      <span class="px-2 py-1 rounded-full text-xs font-medium"
+                            [class]="tx.type === 'DEPOT' || tx.type === 'VIREMENT_CredIT'
+                                     ? 'bg-emerald-500/20 text-emerald-400'
+                                     : 'bg-blue-500/20 text-blue-400'">
+                        {{ tx.type }}
+                      </span>
+                    </td>
+                    <td class="py-3 px-4 text-right font-medium"
+                        [class]="tx.type === 'DEPOT' || tx.type === 'VIREMENT_CredIT'
+                                 ? 'text-emerald-400'
+                                 : 'text-blue-400'">
+                      {{ tx.type === 'DEPOT' || tx.type === 'VIREMENT_CredIT' ? '+' : '-' }}{{ tx.montant | number:'1.2-2' }} FCFA
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        } @else {
+          <div class="text-center py-8">
+            <span class="material-icons text-4xl text-gray-500 mb-2">inbox</span>
+            <p class="text-gray-400">Aucune transaction pour cette période</p>
+          </div>
+        }
+      </div>
+    }
+  </div>
+</div>

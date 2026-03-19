@@ -1,0 +1,293 @@
+<!-- Background effects -->
+<div class="fixed inset-0 overflow-hidden pointer-events-none">
+  <div class="absolute -top-1/2 -left-1/2 w-full h-full bg-gradient-to-br from-blue-500/5 via-transparent to-cyan-500/5 blur-3xl"></div>
+</div>
+
+<div class="min-h-screen bg-gradient-to-br from-gray-900 via-slate-900 to-gray-950 p-4 md:p-8 relative">
+
+  <!-- Navigation -->
+  <div class="max-w-4xl mx-auto mb-8">
+    <a [routerLink]="['/operations', numcompte()]"
+       class="inline-flex items-center text-gray-400 hover:text-white transition-colors group">
+      <span class="material-icons mr-2 transform group-hover:-translate-x-1 transition-transform">arrow_back</span>
+      Retour aux opérations
+    </a>
+  </div>
+
+  <!-- Main Content -->
+  <div class="max-w-4xl mx-auto">
+
+    <!-- Header -->
+    <div class="mb-10">
+      <div class="flex items-center mb-6">
+        <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-cyan-600 rounded-2xl shadow-xl shadow-blue-500/30 flex items-center justify-center mr-4 ring-2 ring-blue-500/20">
+          <span class="material-icons text-white text-3xl">swap_horiz</span>
+        </div>
+        <div>
+          <h1 class="text-3xl font-bold text-white mb-2">Effectuer un virement</h1>
+          <p class="text-gray-400">
+            Transfert sécurisé entre comptes •
+            <span class="text-blue-300 font-mono ml-1">{{numcompte()}}</span>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Messages -->
+    @if (message()) {
+      <div class="mb-6 animate-fade-in">
+        <div class="bg-gradient-to-r from-emerald-500/10 to-emerald-600/5 border border-emerald-500/30 rounded-xl p-5">
+          <div class="flex items-center">
+            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-emerald-500/20 to-emerald-600/20 flex items-center justify-center mr-4">
+              <span class="material-icons text-emerald-400">check_circle</span>
+            </div>
+            <div class="flex-1">
+              <div class="text-white font-semibold mb-1">Virement réussi !</div>
+              <div class="text-emerald-300 text-sm">{{ message() }}</div>
+            </div>
+            <button (click)="message.set('')" class="text-gray-400 hover:text-white transition-colors">
+              <span class="material-icons">close</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    }
+
+    @if (error()) {
+      <div class="mb-6 animate-fade-in">
+        <div class="bg-gradient-to-r from-red-500/10 to-red-600/5 border border-red-500/30 rounded-xl p-5">
+          <div class="flex items-center">
+            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-red-500/20 to-red-600/20 flex items-center justify-center mr-4">
+              <span class="material-icons text-red-400">error</span>
+            </div>
+            <div class="flex-1">
+              <div class="text-white font-semibold mb-1">Erreur de virement</div>
+              <div class="text-red-300 text-sm">{{ error() }}</div>
+            </div>
+            <button (click)="error.set('')" class="text-gray-400 hover:text-white transition-colors">
+              <span class="material-icons">close</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    }
+
+    <!-- Form Card -->
+    <div class="relative mb-12">
+      <div class="absolute -inset-0.5 bg-gradient-to-br from-blue-500/10 via-indigo-500/5 to-cyan-500/10 rounded-3xl blur opacity-20"></div>
+      <div class="relative bg-gradient-to-br from-gray-800/90 via-gray-900/90 to-gray-950/90 backdrop-blur-xl rounded-3xl shadow-2xl shadow-black/40 border border-gray-700/50 overflow-hidden">
+
+        <div class="p-8">
+          <form (ngSubmit)="effectuerVirement($event)" [formGroup]="formGroup" class="space-y-8">
+
+            <!-- Compte Source -->
+            <div>
+              <label class="block text-sm font-medium text-gray-300 mb-3 flex items-center">
+                <span class="material-icons text-blue-400 text-base mr-2">account_balance_wallet</span>
+                Compte source
+              </label>
+              <div class="relative">
+                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                  <span class="material-icons text-gray-500">account_balance</span>
+                </div>
+                <input
+                  type="text"
+                  [value]="numcompte()"
+                  disabled
+                  class="w-full bg-gray-900/50 border border-gray-700 rounded-xl py-4 pl-12 pr-4 text-white cursor-not-allowed opacity-80"
+                >
+              </div>
+            </div>
+
+            <!-- Compte Destination -->
+            <div>
+              <label for="numCompteDest" class="block text-sm font-medium text-gray-300 mb-3 flex items-center">
+                <span class="material-icons text-emerald-400 text-base mr-2">send</span>
+                Compte de destination
+              </label>
+              <div class="relative">
+                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                  <span class="material-icons text-gray-500">account_balance</span>
+                </div>
+                <input
+                  id="numCompteDest"
+                  name="numCompteDest"
+                  formControlName="numCompteDest"
+                  placeholder="Ex: FR76 3000 4000 0100 1234 5678 901"
+                  class="w-full bg-gray-900/50 border border-gray-700 rounded-xl py-4 pl-12 pr-4 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500/50 transition-all"
+                  [class.border-red-500]="formGroup.get('numCompteDest')?.invalid && formGroup.get('numCompteDest')?.touched"
+                  [class.border-emerald-500]="formGroup.get('numCompteDest')?.valid && formGroup.get('numCompteDest')?.value"
+                >
+              </div>
+              @if (formGroup.get('numCompteDest')?.invalid && formGroup.get('numCompteDest')?.touched) {
+                <div class="mt-2 text-red-400 text-sm flex items-center">
+                  <span class="material-icons text-sm mr-1">error</span>
+                  Le numéro de compte destinataire est requis
+                </div>
+              }
+            </div>
+
+            <!-- Montant -->
+            <div>
+              <label for="montant" class="block text-sm font-medium text-gray-300 mb-3 flex items-center">
+                <span class="material-icons text-amber-400 text-base mr-2">euro</span>
+                Montant du virement
+                <span class="text-xs text-gray-500 ml-2">(Minimum: 100 FCFA)</span>
+              </label>
+              <div class="relative">
+                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                  <span class="text-gray-400">FCFA</span>
+                </div>
+                <input
+                  id="montant"
+                  formControlName="montant"
+                  type="number"
+                  name="montant"
+                  min="100"
+                  step="0.01"
+                  placeholder="0.00"
+                  class="w-full bg-gray-900/50 border border-gray-700 rounded-xl py-4 pl-10 pr-4 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-amber-500/50 focus:border-amber-500/50 transition-all text-lg font-semibold"
+                  [class.border-red-500]="formGroup.get('montant')?.invalid && formGroup.get('montant')?.touched"
+                  [class.border-emerald-500]="formGroup.get('montant')?.valid && formGroup.get('montant')?.value"
+                >
+              </div>
+              @if (formGroup.get('montant')?.invalid && formGroup.get('montant')?.touched) {
+                <div class="mt-2 text-red-400 text-sm">
+                  @if (formGroup.get('montant')?.errors?.['required']) {
+                    <div class="flex items-center">
+                      <span class="material-icons text-sm mr-1">error</span>
+                      Le montant est requis
+                    </div>
+                  }
+                  @if (formGroup.get('montant')?.errors?.['min']) {
+                    <div class="flex items-center">
+                      <span class="material-icons text-sm mr-1">error</span>
+                      Le montant minimum est 100 FCFA
+                    </div>
+                  }
+                </div>
+              }
+
+              <!-- Quick Amounts -->
+              <div class="mt-4">
+                <div class="text-xs text-gray-400 mb-2">Montants rapides :</div>
+                <div class="flex flex-wrap gap-2">
+                  <button type="button"
+                          (click)="formGroup.get('montant')?.setValue(100)"
+                          class="px-4 py-2 bg-gray-800 hover:bg-gray-700 text-gray-300 rounded-lg transition-colors text-sm">
+                    100 FCFA
+                  </button>
+                  <button type="button"
+                          (click)="formGroup.get('montant')?.setValue(250)"
+                          class="px-4 py-2 bg-gray-800 hover:bg-gray-700 text-gray-300 rounded-lg transition-colors text-sm">
+                    250 FCFA
+                  </button>
+                  <button type="button"
+                          (click)="formGroup.get('montant')?.setValue(500)"
+                          class="px-4 py-2 bg-gray-800 hover:bg-gray-700 text-gray-300 rounded-lg transition-colors text-sm">
+                    500 FCFA
+                  </button>
+                  <button type="button"
+                          (click)="formGroup.get('montant')?.setValue(1000)"
+                          class="px-4 py-2 bg-gray-800 hover:bg-gray-700 text-gray-300 rounded-lg transition-colors text-sm">
+                    1 000 FCFA
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Info Section -->
+            <div class="bg-gradient-to-br from-gray-800/60 to-gray-900/60 backdrop-blur-sm rounded-xl border border-gray-700/30 p-6">
+              <h3 class="text-lg font-semibold text-white mb-4 flex items-center">
+                <span class="material-icons text-blue-400 mr-2">info</span>
+                Informations importantes
+              </h3>
+              <ul class="space-y-3 text-sm text-gray-300">
+                <li class="flex items-start">
+                  <span class="material-icons text-blue-400 text-sm mt-0.5 mr-2">check_circle</span>
+                  <span>Les virements sont instantanés</span>
+                </li>
+                <li class="flex items-start">
+                  <span class="material-icons text-blue-400 text-sm mt-0.5 mr-2">check_circle</span>
+                  <span>Montant minimum : 100 FCFA</span>
+                </li>
+                <li class="flex items-start">
+                  <span class="material-icons text-blue-400 text-sm mt-0.5 mr-2">check_circle</span>
+                  <span>Aucun frais pour les virements internes</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="pt-6 border-t border-gray-700/50">
+              <div class="flex flex-col sm:flex-row items-center justify-between gap-6">
+                <div class="text-sm text-gray-400">
+                  <div class="flex items-center">
+                    <span class="material-icons text-sm mr-2">shield</span>
+                    <span>Transaction sécurisée</span>
+                  </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                  <a [routerLink]="['/operations', numcompte()]"
+                     class="px-8 py-3 border border-gray-600 text-gray-300 hover:bg-gray-800 hover:text-white rounded-xl transition-all hover:scale-105 inline-flex items-center">
+                    <span class="material-icons mr-2">close</span>
+                    Annuler
+                  </a>
+                  <button type="submit"
+                          mat-raised-button
+                          [disabled]="formGroup.invalid"
+                          class="px-8 py-3 bg-gradient-to-r from-blue-600 to-cyan-600 text-white font-semibold rounded-xl hover:from-blue-700 hover:to-cyan-700 transition-all hover:scale-105 shadow-xl shadow-blue-600/25 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100">
+                    <span class="material-icons mr-2">send</span>
+                    Effectuer le virement
+                  </button>
+                </div>
+              </div>
+            </div>
+
+          </form>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <div class="max-w-4xl mx-auto mt-12 pt-8 border-t border-gray-700/50">
+    <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+      <div class="text-sm text-gray-500">
+        <span class="material-icons text-blue-400 text-sm align-middle mr-1">verified</span>
+        EGB Bank • Virements sécurisés
+      </div>
+      <div class="text-xs text-gray-500">
+        Compte : {{numcompte()}}
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type=number] {
+  -moz-appearance: textfield;
+}
+</style>

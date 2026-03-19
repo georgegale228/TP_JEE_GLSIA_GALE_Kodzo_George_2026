@@ -1,0 +1,358 @@
+<div class="min-h-screen bg-gradient-to-br from-gray-50 via-blue-50/20 to-slate-50 p-6 relative overflow-hidden">
+  <!-- Effets de fond subtils -->
+  <div class="absolute inset-0 overflow-hidden pointer-events-none">
+    <div class="absolute -top-40 -right-40 w-80 h-80 bg-gradient-to-r from-blue-200/20 to-cyan-200/10 rounded-full blur-3xl"></div>
+    <div class="absolute -bottom-40 -left-40 w-80 h-80 bg-gradient-to-r from-emerald-200/20 to-green-200/10 rounded-full blur-3xl"></div>
+    <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-gradient-to-r from-violet-100/10 to-purple-100/10 rounded-full blur-3xl"></div>
+  </div>
+
+  <!-- En-tête -->
+  <div class="max-w-7xl mx-auto relative z-10">
+    <div class="mb-8">
+      <div class="flex items-center mb-4">
+        <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-xl shadow-lg shadow-blue-200/30 flex items-center justify-center mr-4">
+          <span class="material-icons text-white text-xl">admin_panel_settings</span>
+        </div>
+        <div>
+          <h1 class="text-3xl font-bold text-slate-800 mb-1">Administration EGA Bank</h1>
+          <p class="text-slate-600">Panneau d'administration du système bancaire</p>
+        </div>
+      </div>
+
+      <!-- Quick Stats -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm hover:shadow-md transition-shadow duration-300">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-slate-700 font-medium">Total Clients</h3>
+            <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center">
+              <span class="material-icons text-blue-600 text-lg">people</span>
+            </div>
+          </div>
+          <p class="text-3xl font-bold text-slate-800">{{ clients().length }}</p>
+          <p class="text-sm text-slate-500 mt-2">Clients actifs dans le système</p>
+        </div>
+
+        <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm hover:shadow-md transition-shadow duration-300">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-slate-700 font-medium">Total Comptes</h3>
+            <div class="w-10 h-10 rounded-full bg-emerald-100 flex items-center justify-center">
+              <span class="material-icons text-emerald-600 text-lg">account_balance</span>
+            </div>
+          </div>
+          <p class="text-3xl font-bold text-slate-800">{{ comptes().length }}</p>
+          <p class="text-sm text-slate-500 mt-2">Comptes bancaires ouverts</p>
+        </div>
+
+        <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm hover:shadow-md transition-shadow duration-300">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-slate-700 font-medium">Total Transactions</h3>
+            <div class="w-10 h-10 rounded-full bg-violet-100 flex items-center justify-center">
+              <span class="material-icons text-violet-600 text-lg">swap_horiz</span>
+            </div>
+          </div>
+          <p class="text-3xl font-bold text-slate-800">{{ transactions().length }}</p>
+          <p class="text-sm text-slate-500 mt-2">Transactions effectuées</p>
+        </div>
+      </div>
+
+      <!-- Contenu principal -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <!-- Section Clients -->
+        <div class="p-8">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+            <div>
+              <h2 class="text-2xl font-bold text-slate-800 mb-2">Gestion des Clients</h2>
+              <p class="text-slate-600">Créez et gérez les clients du système bancaire</p>
+            </div>
+            <button
+              (click)="editingClient() ? cancelEdit() : showCreateClientForm.set(!showCreateClientForm())"
+              class="px-6 py-3 bg-gradient-to-r from-blue-500 to-cyan-500 text-white font-medium rounded-lg hover:from-blue-600 hover:to-cyan-600 transition-all duration-300 shadow-lg shadow-blue-500/30 hover:shadow-blue-600/40 flex items-center group">
+              <span class="material-icons mr-2">{{ showCreateClientForm() ? 'close' : 'person_add' }}</span>
+              {{ showCreateClientForm() ? 'Annuler' : 'Ajouter Client' }}
+            </button>
+          </div>
+
+          <!-- Formulaire création client -->
+          <div *ngIf="showCreateClientForm()" class="mb-8 bg-gradient-to-r from-blue-50/50 to-cyan-50/30 border border-blue-200 rounded-xl p-6">
+            <h3 class="text-xl font-semibold text-slate-800 mb-6 flex items-center">
+              <span class="material-icons text-blue-600 mr-2">{{ editingClient() ? 'edit' : 'person_add' }}</span>
+              {{ editingClient() ? 'Modifier Client' : 'Nouveau Client' }}
+            </h3>
+            <form [formGroup]="clientForm" (ngSubmit)="createClient()" class="space-y-6">
+              <!-- Rangée 1 -->
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <label class="block text-sm font-medium text-slate-700 mb-2">Nom</label>
+                  <input
+                    type="text"
+                    formControlName="nom"
+                    class="w-full px-4 py-3 bg-white border border-slate-300 rounded-lg text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all duration-300"
+                    placeholder="Entrez le nom"
+                    required>
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-slate-700 mb-2">Prénom</label>
+                  <input
+                    type="text"
+                    formControlName="prenom"
+                    class="w-full px-4 py-3 bg-white border border-slate-300 rounded-lg text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all duration-300"
+                    placeholder="Entrez le prénom"
+                    required>
+                </div>
+              </div>
+
+              <!-- Rangée 2 -->
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <label class="block text-sm font-medium text-slate-700 mb-2">Email</label>
+                  <input
+                    type="email"
+                    formControlName="courriel"
+                    class="w-full px-4 py-3 bg-white border border-slate-300 rounded-lg text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all duration-300"
+                    placeholder="email@exemple.com"
+                    required>
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-slate-700 mb-2">Téléphone</label>
+                  <input
+                    type="text"
+                    formControlName="tel"
+                    class="w-full px-4 py-3 bg-white border border-slate-300 rounded-lg text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all duration-300"
+                    placeholder="+33 1 23 45 67 89"
+                    required>
+                </div>
+              </div>
+
+              <!-- Rangée 3 -->
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <label class="block text-sm font-medium text-slate-700 mb-2">Date de naissance</label>
+                  <input
+                    type="date"
+                    formControlName="dateNais"
+                    class="w-full px-4 py-3 bg-white border border-slate-300 rounded-lg text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all duration-300"
+                    required>
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-slate-700 mb-2">Sexe</label>
+                  <select
+                    formControlName="sexe"
+                    class="w-full px-4 py-3 bg-white border border-slate-300 rounded-lg text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all duration-300"
+                    required>
+                    <option value="">Sélectionnez...</option>
+                    <option value="M">Masculin</option>
+                    <option value="F">Féminin</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Rangée 4 -->
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <label class="block text-sm font-medium text-slate-700 mb-2">Adresse</label>
+                  <input
+                    type="text"
+                    formControlName="adresse"
+                    class="w-full px-4 py-3 bg-white border border-slate-300 rounded-lg text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all duration-300"
+                    placeholder="Adresse complète">
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-slate-700 mb-2">Nationalité</label>
+                  <input
+                    type="text"
+                    formControlName="nationalite"
+                    class="w-full px-4 py-3 bg-white border border-slate-300 rounded-lg text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all duration-300"
+                    placeholder="Nationalité">
+                </div>
+              </div>
+
+              <div class="pt-4">
+                <button
+                  type="submit"
+                  [disabled]="!clientForm.valid"
+                  class="px-8 py-3 bg-gradient-to-r from-emerald-500 to-green-500 text-white font-medium rounded-lg hover:from-emerald-600 hover:to-green-600 transition-all duration-300 shadow-lg shadow-emerald-500/30 hover:shadow-emerald-600/40 disabled:opacity-50 disabled:cursor-not-allowed flex items-center">
+                  <span class="material-icons mr-2">check_circle</span>
+                  {{ editingClient() ? 'Modifier Client' : 'Créer Client' }}
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Tableau des clients -->
+          <div class="bg-white border border-slate-200 rounded-xl overflow-hidden">
+            <div class="px-6 py-4 bg-gradient-to-r from-slate-50 to-blue-50/30 border-b border-slate-200">
+              <div class="flex items-center justify-between">
+                <h4 class="text-lg font-semibold text-slate-800">Liste des Clients</h4>
+                <span class="text-sm text-slate-600">{{ clients().length }} client(s)</span>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full">
+                <thead class="bg-slate-50 border-b border-slate-200">
+                  <tr>
+                    <th class="py-4 px-6 text-left">
+                      <span class="text-sm font-semibold text-slate-700">ID</span>
+                    </th>
+                    <th class="py-4 px-6 text-left">
+                      <span class="text-sm font-semibold text-slate-700">Nom</span>
+                    </th>
+                    <th class="py-4 px-6 text-left">
+                      <span class="text-sm font-semibold text-slate-700">Prénom</span>
+                    </th>
+                    <th class="py-4 px-6 text-left">
+                      <span class="text-sm font-semibold text-slate-700">Email</span>
+                    </th>
+                    <th class="py-4 px-6 text-left">
+                      <span class="text-sm font-semibold text-slate-700">Téléphone</span>
+                    </th>
+                    <th class="py-4 px-6 text-left">
+                      <span class="text-sm font-semibold text-slate-700">Code Client</span>
+                    </th>
+                    <th class="py-4 px-6 text-left">
+                      <span class="text-sm font-semibold text-slate-700">Statut</span>
+                    </th>
+                    <th class="py-4 px-6 text-left">
+                      <span class="text-sm font-semibold text-slate-700">Actions</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let client of clients()" class="border-b border-slate-100 hover:bg-blue-50/30 transition-colors duration-200">
+                    <td class="py-4 px-6">
+                      <div class="text-slate-800 font-medium">{{ client.id }}</div>
+                    </td>
+                    <td class="py-4 px-6">
+                      <div class="text-slate-800 font-medium">{{ client.nom }}</div>
+                    </td>
+                    <td class="py-4 px-6">
+                      <div class="text-slate-800">{{ client.prenom }}</div>
+                    </td>
+                    <td class="py-4 px-6">
+                      <div class="text-slate-600">{{ client.courriel }}</div>
+                    </td>
+                    <td class="py-4 px-6">
+                      <div class="text-slate-600">{{ client.tel }}</div>
+                    </td>
+                    <td class="py-4 px-6">
+                      <div class="font-mono text-sm text-blue-600 bg-blue-50 px-3 py-1 rounded-lg inline-block">
+                        {{ client.code }}
+                      </div>
+                    </td>
+                    <td class="py-4 px-6">
+                      <div class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium"
+                           [class]="client.actif ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-red-50 text-red-700 border border-red-200'">
+                        <span class="w-2 h-2 rounded-full mr-2"
+                              [class]="client.actif ? 'bg-emerald-500' : 'bg-red-500'"></span>
+                        {{ client.actif ? 'Actif' : 'Inactif' }}
+                      </div>
+                    </td>
+                    <td class="py-4 px-6">
+                      <div class="flex items-center space-x-2">
+                        <button
+                          (click)="editClient(client)"
+                          class="px-4 py-2 bg-blue-50 text-blue-600 rounded-lg hover:bg-blue-100 transition-colors duration-200 flex items-center text-sm">
+                          <span class="material-icons text-sm mr-1">edit</span>
+                          Modifier
+                        </button>
+                        <button
+                          (click)="deleteClient(client.id)"
+                          class="px-4 py-2 bg-red-50 text-red-600 rounded-lg hover:bg-red-100 transition-colors duration-200 flex items-center text-sm">
+                          <span class="material-icons text-sm mr-1">delete</span>
+                          Supprimer
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Section Comptes -->
+          <div class="mt-12">
+            <div class="flex items-center mb-6">
+              <div class="w-10 h-10 bg-emerald-100 rounded-lg flex items-center justify-center mr-4">
+                <span class="material-icons text-emerald-600">account_balance</span>
+              </div>
+              <div>
+                <h3 class="text-xl font-semibold text-slate-800">Comptes Clients</h3>
+                <p class="text-slate-600 text-sm">Liste des comptes bancaires</p>
+              </div>
+            </div>
+
+            <div class="bg-slate-50 border border-slate-200 rounded-xl overflow-hidden">
+              <div class="px-6 py-4 bg-slate-100 border-b border-slate-200">
+                <div class="flex items-center justify-between">
+                  <h4 class="text-lg font-semibold text-slate-800">Liste des Comptes</h4>
+                  <span class="text-sm text-slate-600">{{ comptes().length }} compte(s)</span>
+                </div>
+              </div>
+
+              <div class="overflow-x-auto">
+                <table class="w-full">
+                  <thead class="bg-slate-50 border-b border-slate-200">
+                    <tr>
+                      <th class="py-3 px-6 text-left text-sm font-semibold text-slate-700">Numéro</th>
+                      <th class="py-3 px-6 text-left text-sm font-semibold text-slate-700">Type</th>
+                      <th class="py-3 px-6 text-left text-sm font-semibold text-slate-700">Solde</th>
+                      <th class="py-3 px-6 text-left text-sm font-semibold text-slate-700">Client</th>
+                      <th class="py-3 px-6 text-left text-sm font-semibold text-slate-700">Statut</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let compte of comptes()" class="border-b border-slate-100 hover:bg-slate-50 transition-colors duration-200">
+                      <td class="py-3 px-6">
+                        <div class="font-mono text-sm text-slate-800 font-medium">{{ compte.num }}</div>
+                      </td>
+                      <td class="py-3 px-6">
+                        <div class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium"
+                             [class]="compte.type === 'COURANT' ? 'bg-blue-50 text-blue-700' : 'bg-emerald-50 text-emerald-700'">
+                          {{ compte.type === 'COURANT' ? 'Courant' : 'Épargne' }}
+                        </div>
+                      </td>
+                      <td class="py-3 px-6">
+                        <div class="text-sm font-bold" [class]="compte.solde >= 0 ? 'text-emerald-600' : 'text-red-600'">
+                          {{ compte.solde | number:'1.2-2' }} FCFA
+                        </div>
+                      </td>
+                      <td class="py-3 px-6">
+                        <div class="text-slate-800 text-sm">{{ compte.clientNom }}</div>
+                      </td>
+                      <td class="py-3 px-6">
+                        <div class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium"
+                             [class]="compte.actif ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-700'">
+                          {{ compte.actif ? 'Actif' : 'Inactif' }}
+                        </div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="max-w-7xl mx-auto mt-8 pt-6 border-t border-slate-200 relative z-10">
+    <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+      <div class="text-sm text-slate-500">
+        <span class="material-icons text-slate-400 text-sm align-middle mr-1">admin_panel_settings</span>
+        Panneau d'administration • EGA Bank
+      </div>
+      <div class="flex items-center text-xs text-slate-500">
+        <div class="flex items-center mr-4">
+          <div class="w-2 h-2 bg-emerald-500 rounded-full mr-2 animate-pulse"></div>
+          <span>Système opérationnel</span>
+        </div>
+        <div class="h-4 w-px bg-slate-300"></div>
+        <div class="ml-4">
+          {{ clients().length }} clients • {{ comptes().length }} comptes • {{ transactions().length }} transactions
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

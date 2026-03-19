@@ -1,0 +1,607 @@
+{
+  "info": {
+    "name": "EGA Bank API - Complete Collection",
+    "description": "Collection complète pour tester toutes les APIs de l'application bancaire EGA Bank",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Authentification",
+      "item": [
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"admin@ega.com\",\n  \"password\": \"admin123\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/login",
+              "host": ["{{base_url}}"],
+              "path": ["api", "login"]
+            }
+          }
+        },
+        {
+          "name": "Refresh Token",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refreshToken\": \"{{refresh_token}}\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/refresh",
+              "host": ["{{base_url}}"],
+              "path": ["api", "refresh"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Clients",
+      "item": [
+        {
+          "name": "Inscription Client",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Doe\",\n  \"prenom\": \"John\",\n  \"dateNais\": \"1990-01-01\",\n  \"sexe\": \"M\",\n  \"adresse\": \"123 Main St\",\n  \"tel\": \"0123456789\",\n  \"courriel\": \"john.doe@example.com\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/clients",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "clients"]
+            }
+          }
+        },
+        {
+          "name": "Créer Client (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"AdminCreated\",\n  \"prenom\": \"Client\",\n  \"dateNais\": \"1985-05-15\",\n  \"sexe\": \"F\",\n  \"adresse\": \"456 Admin St\",\n  \"tel\": \"0987654321\",\n  \"courriel\": \"admin.client@example.com\",\n  \"nationalite\": \"Togolaise\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/clients/admin",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "clients", "admin"]
+            }
+          }
+        },
+        {
+          "name": "Get All Clients (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/auth/clients",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "clients"]
+            }
+          }
+        },
+        {
+          "name": "Get Client by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/auth/clients/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "clients", "1"]
+            }
+          }
+        },
+        {
+          "name": "Get Current Client",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/auth/clients/me",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "clients", "me"]
+            }
+          }
+        },
+        {
+          "name": "Get Current User Info",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/auth/clients/user",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "clients", "user"]
+            }
+          }
+        },
+        {
+          "name": "Update Current Client",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Doe Updated\",\n  \"prenom\": \"John Updated\",\n  \"adresse\": \"456 Updated St\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/clients/me",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "clients", "me"]
+            }
+          }
+        },
+        {
+          "name": "Update Client by Admin",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Client Updated\",\n  \"prenom\": \"Updated\",\n  \"adresse\": \"Updated Address\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/clients/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "clients", "1"]
+            }
+          }
+        },
+        {
+          "name": "Delete Client",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/auth/clients/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "clients", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Comptes",
+      "item": [
+        {
+          "name": "Get Client Comptes",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/auth/comptes",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "comptes"]
+            }
+          }
+        },
+        {
+          "name": "Get All Comptes (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/auth/comptes/all",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "comptes", "all"]
+            }
+          }
+        },
+        {
+          "name": "Create Compte",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "type",
+                  "value": "COURANT"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/comptes",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "comptes"]
+            }
+          }
+        },
+        {
+          "name": "Update Compte",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"EPARGNE\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/comptes/update?compteNum=FR1234567890123456789012345",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "comptes", "update"],
+              "query": [
+                {
+                  "key": "compteNum",
+                  "value": "FR1234567890123456789012345"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete Compte",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/auth/comptes/delete?compteNum=FR1234567890123456789012345",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "comptes", "delete"],
+              "query": [
+                {
+                  "key": "compteNum",
+                  "value": "FR1234567890123456789012345"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Transactions",
+      "item": [
+        {
+          "name": "Versement (Dépôt)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"numCompte\": \"FR1234567890123456789012345\",\n  \"montant\": 100.0\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/transactions/versement",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "transactions", "versement"]
+            }
+          }
+        },
+        {
+          "name": "Retrait",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"numCompte\": \"FR1234567890123456789012345\",\n  \"montant\": 50.0\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/transactions/retrait",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "transactions", "retrait"]
+            }
+          }
+        },
+        {
+          "name": "Virement",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"numCompteSource\": \"FR1234567890123456789012345\",\n  \"numCompteDest\": \"FR0987654321098765432109876\",\n  \"montant\": 25.0\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/transactions/virement",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "transactions", "virement"]
+            }
+          }
+        },
+        {
+          "name": "Historique Transactions (avec pagination)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/auth/transactions/histo?compteNum=FR1234567890123456789012345&start=2024-01-01&end=2024-12-31&page=0&size=10",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "transactions", "histo"],
+              "query": [
+                {
+                  "key": "compteNum",
+                  "value": "FR1234567890123456789012345"
+                },
+                {
+                  "key": "start",
+                  "value": "2024-01-01"
+                },
+                {
+                  "key": "end",
+                  "value": "2024-12-31"
+                },
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Mes Transactions",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/auth/transactions",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "transactions"]
+            }
+          }
+        },
+        {
+          "name": "Get All Transactions (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/auth/transactions/all",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "transactions", "all"]
+            }
+          }
+        },
+        {
+          "name": "Get Transactions Compte",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/auth/transactions/compte/FR1234567890123456789012345",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "transactions", "compte", "FR1234567890123456789012345"]
+            }
+          }
+        },
+        {
+          "name": "Générer Relevé Bancaire (JSON)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/auth/transactions/releve?compteNum=FR1234567890123456789012345&dateDebut=2024-01-01&dateFin=2024-12-31",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "transactions", "releve"],
+              "query": [
+                {
+                  "key": "compteNum",
+                  "value": "FR1234567890123456789012345"
+                },
+                {
+                  "key": "dateDebut",
+                  "value": "2024-01-01"
+                },
+                {
+                  "key": "dateFin",
+                  "value": "2024-12-31"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Télécharger Relevé (Texte)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/auth/transactions/releve/download?compteNum=FR1234567890123456789012345&dateDebut=2024-01-01&dateFin=2024-12-31",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "transactions", "releve", "download"],
+              "query": [
+                {
+                  "key": "compteNum",
+                  "value": "FR1234567890123456789012345"
+                },
+                {
+                  "key": "dateDebut",
+                  "value": "2024-01-01"
+                },
+                {
+                  "key": "dateFin",
+                  "value": "2024-12-31"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "access_token",
+      "value": ""
+    },
+    {
+      "key": "refresh_token",
+      "value": ""
+    }
+  ]
+}
